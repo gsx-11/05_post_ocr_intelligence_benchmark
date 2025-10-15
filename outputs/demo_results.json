@@ -1,0 +1,35 @@
+{
+  "Raw OCR": {
+    "cer": 0.1061367904087823,
+    "cer_std": 0.02966447351008865,
+    "wer": 0.6533333333333333,
+    "wer_std": 0.10873004286866729,
+    "bleu": 0.084959464070368,
+    "bleu_std": 0.031146030107786053,
+    "levenshtein": 4.6,
+    "levenshtein_std": 1.3564659966250536,
+    "samples": 5
+  },
+  "BERT": {
+    "cer": 0.0,
+    "cer_std": 0.0,
+    "wer": 0.0,
+    "wer_std": 0.0,
+    "bleu": 1.0,
+    "bleu_std": 0.0,
+    "levenshtein": 0.0,
+    "levenshtein_std": 0.0,
+    "samples": 5
+  },
+  "COBERT": {
+    "cer": 0.0,
+    "cer_std": 0.0,
+    "wer": 0.0,
+    "wer_std": 0.0,
+    "bleu": 1.0,
+    "bleu_std": 0.0,
+    "levenshtein": 0.0,
+    "levenshtein_std": 0.0,
+    "samples": 5
+  }
+}

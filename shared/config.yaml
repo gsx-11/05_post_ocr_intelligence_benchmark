@@ -1,0 +1,73 @@
+# Device Configuration
+device: "cuda"  # Options: "cuda", "cpu", "mps"
+
+# Training Configuration
+training:
+  batch_size: 8
+  epochs: 5
+  learning_rate: 3e-5
+  warmup_steps: 500
+  weight_decay: 0.01
+  gradient_accumulation_steps: 1
+  max_grad_norm: 1.0
+  
+# Model Configuration
+models:
+  bert:
+    model_name: "bert-base-uncased"
+    max_length: 512
+    mask_probability: 0.15
+    
+  cobert:
+    model_name: "bert-base-uncased"
+    max_length: 512
+    char_vocab_size: 256
+    char_embedding_dim: 128
+    confusion_weight: 2.0  # Weight for common OCR confusions
+    
+  faster_rcnn:
+    backbone: "resnet50"
+    pretrained: true
+    num_classes: 2  # background + text
+    min_size: 800
+    max_size: 1333
+    
+# OCR Configuration
+ocr:
+  reader: "easyocr"  # Options: "easyocr", "paddleocr"
+  languages: ["en"]
+  gpu: true
+  confidence_threshold: 0.3
+  
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - "cer"  # Character Error Rate
+    - "wer"  # Word Error Rate
+    - "bleu"  # BLEU Score
+    - "levenshtein"  # Levenshtein Distance
+    - "iou"  # Intersection over Union
+  iou_threshold: 0.5
+  
+# Data Configuration
+data:
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  seed: 42
+  
+# Augmentation Configuration
+augmentation:
+  enabled: true
+  char_swap_prob: 0.1
+  char_delete_prob: 0.05
+  char_insert_prob: 0.05
+  ocr_confusion_prob: 0.15  # O↔0, I↔l, etc.
+  
+# Visualization Configuration
+visualization:
+  dpi: 300
+  figsize: [12, 8]
+  color_scheme: "viridis"
+  save_format: "png"
+

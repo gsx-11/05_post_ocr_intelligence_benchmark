@@ -1,0 +1,102 @@
+version: "3.9"
+
+services:
+  # BERT Training Service
+  bert:
+    build:
+      context: .
+      dockerfile: modules/text_correction_bert/Dockerfile
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./shared:/app/shared
+    environment:
+      - DEVICE=cuda
+      - BATCH_SIZE=8
+      - EPOCHS=5
+    command: ["python", "train_bert.py", "--train_data", "/app/data/train.txt", "--val_data", "/app/data/val.txt"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  # COBERT Training Service
+  cobert:
+    build:
+      context: .
+      dockerfile: modules/text_correction_cobert/Dockerfile
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./shared:/app/shared
+    environment:
+      - DEVICE=cuda
+      - BATCH_SIZE=8
+      - EPOCHS=5
+    command: ["python", "train_cobert.py", "--train_data", "/app/data/train.txt", "--val_data", "/app/data/val.txt"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  # Faster R-CNN Training Service
+  fasterrcnn:
+    build:
+      context: .
+      dockerfile: modules/layout_refinement_fasterrcnn/Dockerfile
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./shared:/app/shared
+    environment:
+      - DEVICE=cuda
+      - BATCH_SIZE=2
+      - EPOCHS=10
+    command: ["python", "train_faster_rcnn.py", "--data_dir", "/app/data"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  # Streamlit App Service
+  app:
+    build:
+      context: .
+      dockerfile: streamlit_app/Dockerfile
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./shared:/app/shared
+    environment:
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+    command: ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+
+  # Jupyter Notebook Service
+  jupyter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./:/app
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root"]
+
+volumes:
+  data:
+  models:
+

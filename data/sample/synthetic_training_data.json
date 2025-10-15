@@ -1,0 +1,62 @@
+[
+  {
+    "clean": "The quick brown fox jumps over the lazy dog",
+    "noisy": "The quick brown fox jumps over the lazy dog"
+  },
+  {
+    "clean": "The quick brown fox jumps over the lazy dog",
+    "noisy": "The quick brown fox jumps over the lazy dog"
+  },
+  {
+    "clean": "The quick brown fox jumps over the lazy dog",
+    "noisy": "The quick brown fox jumps over the lazy dog"
+  },
+  {
+    "clean": "Machine learning is transforming the world",
+    "noisy": "Machine learninq is transforminq the worId"
+  },
+  {
+    "clean": "Machine learning is transforming the world",
+    "noisy": "Machine Iearning is transforming the worId"
+  },
+  {
+    "clean": "Machine learning is transforming the world",
+    "noisy": "Machine learning is transforrning the world"
+  },
+  {
+    "clean": "Artificial intelligence has many applications",
+    "noisy": "Artificial intelligence has many applications"
+  },
+  {
+    "clean": "Artificial intelligence has many applications",
+    "noisy": "Artificial intelligence has many applications"
+  },
+  {
+    "clean": "Artificial intelligence has many applications",
+    "noisy": "ArtificiaI intelligence has many applications"
+  },
+  {
+    "clean": "Deep neural networks are powerful models",
+    "noisy": "Deep neural netvvorks are powerful models"
+  },
+  {
+    "clean": "Deep neural networks are powerful models",
+    "noisy": "Deep neural networks are powerful modeIs"
+  },
+  {
+    "clean": "Deep neural networks are powerful models",
+    "noisy": "Deep neural networks are powerful models"
+  },
+  {
+    "clean": "Natural language processing enables communication",
+    "noisy": "Natural language processing enabIes cornmunication"
+  },
+  {
+    "clean": "Natural language processing enables communication",
+    "noisy": "Natural language processing enables cornrnunication"
+  },
+  {
+    "clean": "Natural language processing enables communication",
+    "noisy": "Natural language processing enables communication"
+  }
+]
